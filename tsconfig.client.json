@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"]
+  },
+  "include": [
+    "src/client/**/*.ts",
+    "src/client/**/*.vue",
+    "src/game/client/**/*.ts",
+    "src/game/client/**/*.vue",
+    "src/shared/**/*.ts",
+    "src/game/shared/**/*.ts"
+  ]
+}

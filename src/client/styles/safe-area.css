@@ -1,0 +1,63 @@
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --hud-gap: 10px;
+}
+
+.page-scroll {
+  min-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: max(16px, calc(var(--safe-top) + 12px)) max(16px, calc(var(--safe-right) + 12px))
+    max(20px, calc(var(--safe-bottom) + 14px)) max(16px, calc(var(--safe-left) + 12px));
+}
+
+html.play-locked,
+html.play-locked body,
+html.play-locked #app {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.play-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  touch-action: none;
+}
+
+.safe-frame {
+  position: fixed;
+  top: calc(var(--safe-top) + var(--hud-gap));
+  right: calc(var(--safe-right) + var(--hud-gap));
+  bottom: calc(var(--safe-bottom) + var(--hud-gap));
+  left: calc(var(--safe-left) + var(--hud-gap));
+  pointer-events: none;
+  z-index: var(--z-hud);
+}
+
+.safe-frame button,
+.safe-frame a,
+.safe-frame [role="button"] {
+  pointer-events: auto;
+}
+
+@media (min-aspect-ratio: 5 / 4) and (max-height: 500px) {
+  :root {
+    --hud-gap: 6px;
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "blg-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.12.1"
+  },
+  "scripts": {
+    "dev": "node --watch-path=src/server --watch-path=src/shared --watch-path=src/game/shared src/server/main.ts --dev",
+    "build": "vite build",
+    "start": "npm run build && node src/server/main.ts",
+    "typecheck": "tsc -p tsconfig.shared.json --noEmit && tsc -p tsconfig.server.json --noEmit && vue-tsc -p tsconfig.client.json --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "node --test tests/unit tests/integration",
+    "test:e2e": "playwright test",
+    "test:load": "node scripts/load-test.ts",
+    "test:tunnel": "node scripts/verify-tunnel.ts",
+    "verify:deps": "node scripts/verify-deps.ts",
+    "verify:all": "node scripts/verify-all.ts",
+    "scaffold": "node scripts/scaffold.ts",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "better-result": "3.0.1",
+    "qrcode": "1.5.4",
+    "vue": "3.5.47",
+    "ws": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.64.1",
+    "@types/node": "26.6.11",
+    "@types/qrcode": "1.5.6",
+    "@types/ws": "8.18.2",
+    "@vitejs/plugin-vue": "6.1.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vue-tsc": "3.4.0"
+  }
+}
